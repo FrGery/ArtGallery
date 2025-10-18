@@ -1,0 +1,25 @@
+<div class="container d-flex justify-content-center mt-5">
+  <div class="card" style="width: 24rem;">
+    <img src="https://www.shutterstock.com/shutterstock/photos/2476895227/display_1500/stock-vector-small-paint-brush-silhouette-isolated-on-white-background-paint-brush-icon-vector-illustration-2476895227.jpg"
+         class="card-img-top" alt="Technique illustration" />
+
+    <div class="card-body">
+      <h5 class="card-title">Add New Technique</h5>
+      <p class="card-text">Enter the name of the artistic technique you want to add.</p>
+
+      <form [formGroup]="techniqueForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="name" class="form-label">Technique Name</label>
+          <input type="text" id="name" class="form-control" formControlName="name" placeholder="e.g. Oil Paint" />
+          <div class="text-danger mt-1" *ngIf="techniqueForm.get('name')?.invalid && techniqueForm.get('name')?.touched">
+            Name is required (min 2 characters)
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="techniqueForm.invalid">
+          Submit
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

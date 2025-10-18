@@ -1,0 +1,63 @@
+<div class="container d-flex justify-content-center align-items-center mt-5">
+  <div class="card p-4 shadow-lg" style="width: 28rem;">
+
+    <!-- Live image preview -->
+    <img *ngIf="previewUrl; else placeholder" [src]="previewUrl" class="card-img-top mb-3" alt="Artwork preview">
+    <ng-template #placeholder>
+    </ng-template>
+
+    <div class="card-body">
+      <h5 class="card-title mb-3 text-center">Create New Artwork</h5>
+
+      <form [formGroup]="artworkForm" (ngSubmit)="onSubmit()">
+
+        <!-- Title -->
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input type="text" id="title" class="form-control" formControlName="title">
+          <div *ngIf="artworkForm.get('title')?.invalid && (artworkForm.get('title')?.dirty || artworkForm.get('title')?.touched)" class="text-danger mt-1">
+            <small *ngIf="artworkForm.get('title')?.errors?.['required']">Title is required.</small>
+            <small *ngIf="artworkForm.get('title')?.errors?.['minlength']">At least 2 characters required.</small>
+          </div>
+        </div>
+
+        <!-- Artist -->
+        <div class="mb-3">
+          <label for="artist" class="form-label">Artist</label>
+          <input type="text" id="artist" class="form-control" formControlName="artist">
+          <div *ngIf="artworkForm.get('artist')?.invalid && (artworkForm.get('artist')?.dirty || artworkForm.get('artist')?.touched)" class="text-danger mt-1">
+            <small *ngIf="artworkForm.get('artist')?.errors?.['required']">Artist is required.</small>
+          </div>
+        </div>
+
+        <!-- Picture URL -->
+        <div class="mb-3">
+          <label for="pictureUrl" class="form-label">Picture URL</label>
+          <input type="text" id="pictureUrl" class="form-control" formControlName="pictureUrl">
+          <div *ngIf="artworkForm.get('pictureUrl')?.invalid && (artworkForm.get('pictureUrl')?.dirty || artworkForm.get('pictureUrl')?.touched)" class="text-danger mt-1">
+            <small *ngIf="artworkForm.get('pictureUrl')?.errors?.['required']">Image URL is required.</small>
+          </div>
+        </div>
+
+        <!-- Technique dropdown -->
+        <div class="mb-3">
+          <label for="techniqueId" class="form-label">Technique</label>
+          <select class="form-select" id="techniqueId" formControlName="techniqueId">
+            <option value="" disabled>Select a technique</option>
+            <option *ngFor="let t of techniqueOptions" [value]="t.id">{{ t.name }}</option>
+          </select>
+          <div *ngIf="artworkForm.get('techniqueId')?.invalid && (artworkForm.get('techniqueId')?.dirty || artworkForm.get('techniqueId')?.touched)" class="text-danger mt-1">
+            <small *ngIf="artworkForm.get('techniqueId')?.errors?.['required']">Technique selection is required.</small>
+          </div>
+        </div>
+
+        <!-- Submit button -->
+        <div class="d-grid">
+          <button type="submit" class="btn btn-success" [disabled]="artworkForm.invalid">
+            Save Artwork
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

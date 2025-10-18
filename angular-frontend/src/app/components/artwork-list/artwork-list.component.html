@@ -1,0 +1,19 @@
+
+<div class="container mt-4">
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" *ngFor="let artwork of artworks">
+      <div class="card h-100">
+        <img [src]="artwork.pictureUrl" class="card-img-top" [alt]="artwork.pictureUrl" />
+        <div class="card-body">
+          <h5 class="card-title">{{ artwork.title }}</h5>
+          <p class="card-text">
+            <strong>Artist:</strong> {{ artwork.artist }}<br />
+            <strong>Technique:</strong> {{ artwork.techniqueName }}<br />
+            <strong>Created:</strong> {{ artwork.createdAt | date:'mediumDate' }}
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
